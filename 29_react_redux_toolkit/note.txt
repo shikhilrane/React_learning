@@ -1,0 +1,149 @@
+React Redux : We need React Redux to manage and share state (or data) across multiple components easily without passing props manually.
+
+                                                            Parent
+                                                              |
+                                    ------------------------------------------------------
+                                    |                         |                          |
+                                Child 1                     Child 3                    Child 6
+                                    |                         |                          |
+                                Child 2                     Child 4                    Child 7
+                                                              |
+                                                            Child 5
+
+    If parent want to send state/data then will traverse like Parent -> Child 3 -> Child 4 -> Child 5. But it will make system more complex and in future if we withdraw Child 3 or Child 4 then whol heirarchy will disturb
+
+    But with the help of useContext hook, Parent want to send state/data directly to Child 5 by passing props manually.
+
+    But React Redux takes this to the next level and manages state/data easily without passing props manually,
+    In react redux, there is a sepearate container called 'Store'. It stores state/data in it, if parent wants yo access the state/data it can access the state/data and if Child 5 wants to access state/data without any dependency on any components. If Parent updated state/data then it will be updated everywhere, whereever it is used like in Child 1, Child 5 or Child 7.
+
+                                                        +----------------+
+                                                        |    STORE       |  <-- Central container holding all state/data
+                                                        +----------------+
+                                                        /      |      \
+                                                       /       |       \
+                                                      /        |        \
+                                                Parent     Child 1     Child 5
+                                                    |                      |
+                                                (No need to               (Accesses
+                                            pass props                state directly
+                                            through)                 from Store)
+                                            
+                                                Child 3               Child 7
+                                                    |                   
+                                                Child 4              
+                                                    |
+                                                Child 5 (also directly accesses Store)
+
+                Instead of sending data from Parent → Child 3 → Child 4 → Child 5 via props,
+                All components (Parent, Child 1, Child 5, Child 7, etc.) get data directly from the Store.
+                If Parent updates the Store, all components accessing that data update automatically.
+                This makes data management simpler and less error-prone in large apps!
+
+
+    Terms : 
+        1. Action : It’s an object describing what happened — usually with a type property, telling Redux what change to make in the state.
+                    import { useDispatch } from 'react-redux';
+
+                    function MyComponent() {
+                        const dispatch = useDispatch();
+
+                        function handleClick() {            // 2
+                            dispatch(increment()); //               <== it is a action (dispatch sends this action to store)    // 3
+                        }
+
+                        return (
+                             <button onClick={handleClick}>Increment</button>   // 1
+                        )
+                    }
+
+        2. Slice : 
+                    This whole code is slice
+                    const counterSlice = createSlice({
+                        name: 'counter',
+                        initialState: 0,
+                        reducers: {                                 // Reducer
+                            increment: state => state + 1,          // increment is action, & state => state + 1 is Reducer function 
+                            decrement: state => state - 1,          // decrement is action, & state => state - 1 is Reducer function 
+                        },
+                    });
+
+        3. Reducer : It is a function (logic) written inside of action in slice
+        4. Store : It a place where we keep data
+        5. State : It is a data inside of store
+
+                    App.jsx ==> Store.jsx ==> Reducer1.jsx (there can be many reducers with store)
+                    analogy = 
+                            1. we are in restaurant,     <== App.jsx
+                            2. Ordered continental food via manager  <== Store.jsx
+                            (manager goes to continental chef and told him to make this food because he has the logic to make that food)
+                            3. One of the chef who make continental food makes our food     <== Reducer1
+
+
+    Installation and step to use React Redux Toolkit : 
+        1. Go to 'https://redux-toolkit.js.org/introduction/getting-started'
+
+        2. Put 'npm install @reduxjs/toolkit' in terminal
+
+        3. Put 'npm install react-redux' in terminal
+
+        4. Create a store and add following boilerplate code : 
+            import { configureStore } from '@reduxjs/toolkit'
+            export const store = configureStore({
+                reducer: {},
+            })
+
+        5. Import 'import { Provider } from 'react-redux'' in main.jsx
+
+        6. Import 'import { store } from './src/redux/Store.js'' in main.jsx
+
+        7. Wrap a <App /> within <Provider><Provider/> in main.jsx (because its components (incluing App.jsx) can access data inside of store)
+              <StrictMode>
+                <Provider store={store}>
+                  <App />
+                </Provider>
+             </StrictMode>,
+
+        8. Created a folder for feature in which we first made counter folder and made CounterSlice.jsx
+
+        9. after creating a slice write code like this
+            import { createSlice } from '@reduxjs/toolkit'
+
+            export const CounterSlice = createSlice({
+                name: 'counter',                          // Name of the slice
+                initialState: {
+                    value : 0                               // Initial state/data of slice
+                },
+                reducers: {                               // Reducer function logic
+                    increment: (state) => {                 // Reducer's logic to action name increment
+                    state.value += 1
+                    },
+                    decrement: (state) => {                 // Reducer's logic to action name decrement
+                    state.value -= 1
+                    },
+                    incrementByAmount: (state, action) => { // Reducer's logic to action name incrementByAmount
+                    state.value += action.payload         // payload is the data we send with action
+                    },
+                },
+            })
+            // Action creators are generated for each case reducer function
+            export const { increment, decrement, incrementByAmount } = CounterSlice.actions
+            export default CounterSlice.reducer
+
+        10. Register slice in Store.js 
+            import { configureStore } from '@reduxjs/toolkit'
+            import { CounterSlice } from '../features/counter/CounterSlice'
+
+            export const store = configureStore({
+                reducer: {
+                    counter: CounterSlice.reducer
+                },
+            })
+
+        11. made a button + and - and added onClick functions on it
+        12. used useSelector() hook and fetcheed value in it from CounterSlice.jsx
+        13. used useDispatch() hook to send request to Store.js that will tell CounterSlice.jsx to perform operation
+        14. made a function handleClickIncrement() with dispatch(increment()) that increment the value wrt click on particular button
+        14. made a function handleClickDecrement() with dispatch(decrement()) that decrement the value wrt click on particular button
+
+        15. added reset button with same logic (create button reset with onClick(handleClickReset), create function handleClickReset and dispatch reset with it, go to CounterSlice.jsx create function with name reset a in reducer and set value = 0, export from CounterSlice.jsx , import in App.jsx)

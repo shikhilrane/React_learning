@@ -1,0 +1,8 @@
+as we know data transfers from parent to child 
+but state lifting is a scenario in which data can be transfer from child to parent
+                1. (which is normal)
+        parent--------->child
+          |____<_____<____|
+                2. (We will see this here)
+        1. = data transferring from parent to child
+        2. = data tranfering from child to parent

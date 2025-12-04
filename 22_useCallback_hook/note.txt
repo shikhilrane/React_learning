@@ -1,0 +1,7 @@
+useCallback 
+    It has 2 use cases
+
+        1. To prevent unnecessary child re-rendering : In React, when a parent component re-renders, all its children re-render too—unless the child is memoized using React.memo() and the props it receives haven’t changed. 
+        If you're passing a function as a prop to a memoized child component, that function will be re-created on every parent render unless you memoize it with useCallback.
+
+        2. To handle expensive operation using useCallback hook : useCallback helps avoid re-creating expensive functions unless needed.

@@ -1,0 +1,18 @@
+Memoisation : 
+    Teacher	                    Student
+    Teacher asks: 4×3	        Student calculates → says 12 → stores it
+    Teacher asks: 5×3	        Student calculates → says 15 → stores it
+    Teacher asks: 6×3	        Student calculates → says 18 → stores it
+    Teacher asks: 4×3 again	    Student does not recalculate → instantly says 12 from memory (but in case of useMemo it only remember last value)
+        This process of storing results to avoid repeated work is called memoization.
+
+
+useMemo : when there are expensive task (which consumes more time, consume resources ) in our project. So to prevent this unncesasry expensive task, we use useMemo hook
+    useMemo(() => expensiveTask(function), [dependency array]);
+        here, 
+        expensiveTask = any function you define that performs a slow or resource-heavy calculation.
+
+        useMemo	                        =   React hook to cache/memoize a computed result
+        () => expensiveTask(input)	    =   Function returning the computed value
+        input (inside expensiveTask)    =	Input value passed into the slow function
+        [input]	                        =   Dependency array — recalculate only if input changes

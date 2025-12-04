@@ -1,0 +1,7 @@
+React Hook form : 
+    React hook form is use to create form on UI
+    there are 2 ways to create form
+        1. Traditional way
+        2. Using React Hook Form Library : higher performance because of number of re-renders are lesser than Traditional way, less boilerplate code to add, can prevent multiple submission of form, less code for validation.
+            Installation : 
+                1. npm install react-hook-form in react project

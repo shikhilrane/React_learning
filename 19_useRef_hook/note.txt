@@ -1,0 +1,16 @@
+It is similar to useState hook but has some differences
+
+there are 2 use case : It doesn't re-render component
+    1. Variable that holds its value across re-renders
+        means when we apply useState hook to increase click count on button and useEffect to re-render the page again and again, & if we use variable whose value is one and incremented its value by 1 on every click then its value will remain constant across every click because when we click on button it re-renders the page again and again so on every render value of that variable will reset to its origianl value. So to overcome this issue we use useRef hook
+        Variable created by useRef returns an object that accepts value and at the time of execution we have to pass "current" to perform operation. 'current’ is a property of the object returned by the useRef() hook.
+
+        let val = useRef(0)         // useRef variable
+        function handleClick() {
+            val.current = val.current + 1;  // increment of useRef variable
+            console.log(val.current)        // execution of useRef variable
+            setCount(count+1)
+        }
+
+    2. Case in which we want to maniplate the DOM element directly
+        like to target a sibling element by current element

@@ -1,0 +1,104 @@
+Routing : 
+    1. Whenever we want to navigate to another webpages of the website then we hit their url/link/route according to url like, 
+        https://www.google.com/              =>      Home
+        https://www.google.com/about         =>      About
+        https://www.google.com/dashboard     =>      Dashboard
+    
+    2. We will learn about, how we shift from one webpage to another webpage, navigate by using useNavigation hook, how to create, manage and access route.
+
+    3. for simple websites we can use browser router but to manage complex website we can use create-browser-router by npm, so to use that we have to include it in our project, to run create-browser-router use command 'npm install react-router-dom' in terminal which can be found on 'npmjs.com/package/react-router-dom'
+
+    4. To create router,
+        1. import statement to create router : import {createBrowserRouter} from 'react-router-dom'; in App.jsx
+            also import all the components including child components
+        2. create router : const router = createBrowserRouter([{},{},{}]); in App.jsx
+            It will always have array of router and every webpage's path, element and childern declare within {}
+            e.g. {
+                   path:"/about",
+                   element:<About/>
+                 }, 
+                 (to navigate to about page)
+            If about page have its childern in it,
+                {
+                  path: "/about",
+                  element: <About />
+                  childern: 
+                        {
+                          path: "team",              // Full path: /about/team
+                          element: <Team />
+                        },
+                        {
+                          path: "company",           // Full path: /about/team
+                          element: <Company />
+                        },
+                },
+        3. Then put RouterProvider in import statement 'import {createBrowserRouter, RouterProvider} from 'react-router-dom';' in App.jsx
+        4. Provide route to RouterProvider by putting,
+                <div>
+                    <RouterProvider router={router}/>
+                </div>
+            in App.jsx, it gives context to application about the routes
+
+        (but webpage is loading again and again after accessing every webpage and it should not happen)
+
+        5. create a component in components, Navbar.jsx 
+            use ul in div to create list of website compoenent
+                <div>
+                    <ul>
+                        <li>
+                            <NavLink to="/" className={({isActive}) => isActive ? "active-link" : ""}> Home </NavLink>
+                        </li>
+                        <li>
+                            <NavLink to="/about"> About </NavLink>
+                            <ul>
+                                <li>
+                                  <NavLink to="/about/team"> Team </NavLink>
+                                </li>
+                                <li>
+                                  <NavLink to="/about/company"> Company </NavLink>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <NavLink to="/dashboard"> Dashboard </NavLink>
+                        </li>
+                    </ul>
+                </div>
+            it will create a list on home page which don't reload the page again and again
+            Then import { NavLink } from 'react-router-dom' (we using NavLink because it doesn't reload the page) in Navbar.jsx
+            import { NavLink } from 'react-router-dom' after tha dont need to import any compoenent because {Link} get access of every component
+            NavLink is used to create classname it has special class isActive that defines if this is activ then target it in .css to style the link
+        6. import Navbar in App.jsx 'import Navbar from './components/Navbar';'
+        7. in element put element:
+                            <div>
+                                <Navbar/>
+                                <Home/>
+                            </div>,
+                            instead of just <Home/>
+                            children:[
+                                {
+                                  path:"team",      // dont give link by / because we have included {Outlet} from 'react-router-dom'
+                                  element:
+                                    <div>
+                                      <Navbar/>
+                                      <Team/>
+                                    </div>,
+
+                                },
+    
+    5. Whenever we want to print data of our own type like Full path: /about/team/Shikhil,
+        1. created a component 'ParameterComponent'
+        2. imported 'import { useParams } from 'react-router-dom'' useParams hook
+        3. in App.jsx, in createBrowserRouter, added ParameterComponent using path and element, here id is query parameter
+        4. printed id in ParameterComponent.jsx
+        5. id = query paramter and input by user is route parameter
+
+    6. useNavigate hook : by using this hook we can navigate from one page to another page without reloading the whole page
+        lets say if im on Home page, then if i click on button then i navigate to about page without reloading the page then,
+        make a button to move to about page
+        use onClick() in it and pass function 'handleClick' in it
+        import useNavigate  hook : 'import { useNavigate } from 'react-router-dom'
+        use useNavigate hook : const navigate = useNavigate();
+        give target to useNavigate hook to go in About.jsx : function handleClick() {
+                                                                navigate('/about');
+                                                             }

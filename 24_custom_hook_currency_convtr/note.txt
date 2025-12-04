@@ -1,0 +1,6 @@
+// Custom Hooks
+1. made a file with extension .js because it will return JS and if file return JSX then put its extension as .jsx
+2. imported a React
+3. made a function with same name as file name
+4. started useEffect in which we fetched an api
+5. and to store the data from api we will use useState that will store data in it (https://open.er-api.com/v6/latest/USD)

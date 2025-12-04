@@ -1,0 +1,26 @@
+
+                                                            Parent
+                                                              |
+                                    ------------------------------------------------------
+                                    |                         |                          |
+                                Child 1                     Child 3                    Child 6
+                                    |                         |                          |
+                                Child 2                     Child 4                    Child 7
+                                                              |
+                                                            Child 5
+
+
+here when Child 5 want to recieve data from parent but Child 3 and Child 4 are there. In this case parent will send data to Child 3 then Child 3 will pass it to Child 4 then child 4 will pass it to child 5.
+so, to directly send data to child 5 we use useContext() hook.
+
+steps to use useContext ()
+ /* 
+    1. Create context
+    2. wrap context in provider
+    3. Pass the value using useState
+    4. export context
+    5. import context in child
+    6. receive context in child
+    7. render the data
+ */
+

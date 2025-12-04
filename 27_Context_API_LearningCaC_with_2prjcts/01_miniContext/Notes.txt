@@ -1,0 +1,70 @@
+Context API : The Context API is a feature in React (a popular JavaScript library for building user interfaces) that allows you to share state and data across components without having to pass props manually at every level of the component tree.
+
+                                                        VS
+
+This can be done by using React-Redux-Toolkit (RTK) as well. We will see this later
+
+
+
+Difference between Redux Toolkit and Context API
+    -----------------------------------------------------------------------------------------------------------------------------
+    Feature	                    Redux Toolkit (RTK)	                                    Context API
+    -----------------------------------------------------------------------------------------------------------------------------
+    Purpose	                    Advanced state management	                            Sharing data across components
+    Complexity	                More complex, powerful	                                Simple, lightweight
+    Best for	                Large-scale apps, complex logic	                        Small to medium apps, simple state
+    Boilerplate	                Reduced (compared to plain Redux)	                    Minimal
+    Performance	                Optimized for large updates (with slicing)	            May cause re-renders if not used carefully
+    Middleware support	        Built-in (e.g., for async with createAsyncThunk)	    None by default
+    DevTools support	        Yes (great debugging experience)	                    No
+    -----------------------------------------------------------------------------------------------------------------------------
+
+
+
+Steps to Create Context API : 
+    Creation of Store where we will put data
+    01. Create a folder with context (for better understanding) and add JS file with name UserContext in it.
+    02. In UserContext file import React from 'react' like, (import React from "react";)
+    03. Create a context with React and save it in variable like, (const userContext = React.createContext();)
+    04. Export the UserContext file like, (export default UserContext;)
+    05. Create a Provider and wrap all our components in it so that it can provide data / state to any other component directly
+    06. Create a JSX file for Provider, (i.e. Provider.jsx) and import UserContext.js in it like, (import UserContext from './UserContext')
+    07. In Provider.jsx, pass {children} as props 
+    08. Create useState with state variable and state function and set initial value as null, empty object, empty array, etc
+    09. Wrap children in UserContext.provider and pass value from useState like,
+                    <UserContext.Provider value={{user, setUser}}>
+                        {children}
+                    </UserContext.Provider>
+
+            here, 
+            9.1. {children} as a prop:
+            It's a special React prop that represents whatever you wrap inside <UserContextProvider> ... </UserContextProvider>.
+            9.2. Using {children} inside the Provider:
+            This ensures that all child components get wrapped inside the UserContext.Provider, so they can access the shared context value (user, setUser).
+
+    Accessing the store (can access through main.jsx or App.jsx)
+    10. So we using it in App.jsx, wrap components in <UserContextProvider></UserContextProvider> like,
+                    <UserContextProvider>
+                        <h1>Context API</h1>
+                    </UserContextProvider>
+    11. we have created 2 components (we can create more as well but we are just testing here) Login.jsx and Profile.jsx
+    12. We will see one component will send data (Login.jsx) and another will receive the data (Profile.jsx)
+    (Sending data = 13 to 18)
+    13. Import the use context file in Login.jsx 'import UserContext from '../context/UserContext''
+    14. Created two input field and passed type="text" placeholder='username' in it. Also value as username and password and onChange() that  will change the value when userchange the value.
+            <input type="text" placeholder='username' value={username} onChange={(e) => setUsername(e.target.value)} />
+            <input type="text" placeholder='password' value={password} onChange={(e) => setPassword(e.target.value)} />
+    15. Created two state hooks for username and password
+            const[username, setUsername] = useState('')
+            const[password, setPassword] = useState('')
+    16. Created a submit button and passed onClick function in it , <button onClick={handleSubmit}>submit</button>
+    17. Took access of setUser function from UserContext.js through useContext() hook like, (const {setUser} = useContext(UserContext))
+    18. created an handleSubmit() function that will send the data to Profile.jsx
+        Now if user changes username then onChange will be trigger and sets the value of username according to setUsername
+        once user click on submit button, info will go to profile component
+    (receiving data = 19 to )
+    19. Import context hook 
+        import React, { useContext, useState } from 'react'
+        import UserContext from '../context/UserContext'
+    20. Use context hook that will return value of user like, (const {user} = useContext(UserContext))
+    21. Conditional return like, if user is not login then send him message to login else give him welcome message

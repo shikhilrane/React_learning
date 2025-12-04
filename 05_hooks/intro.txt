@@ -1,0 +1,27 @@
+What is Hook?
+    1. React offers out of the box provides multiple fucntionalities like state management(useState() hook), navigation (useNavigate() hook), handle complex logic (useReducer() hook), to detect state transition (useEffect() hook), to take action on basis of any side-effect (useEffect() hook)
+    2. react provides multiple fucntionalities and to use that technology, we use hooks 
+    3. Common React Hooks:
+
+        🟢 Basic Hooks
+            useState – for adding local state.
+            useEffect – for side effects (e.g. API calls).
+            useContext – to access React Context.
+
+        🔵 Additional Hooks
+            useReducer – for complex state logic.
+            useCallback – to memoize functions.
+            useMemo – to memoize values.
+            useRef – for referencing DOM or storing mutable values.
+            useImperativeHandle – to expose custom methods on refs.
+            useLayoutEffect – like useEffect, but runs before paint.
+            useDebugValue – for custom hook debugging in DevTools.
+
+        🟣 Hooks for Concurrent Features (React 18+)
+            useTransition – to mark updates as non-urgent.
+            useDeferredValue – to defer re-rendering of non-urgent values.
+            useId – to generate unique IDs (for accessibility, SSR).
+            useSyncExternalStore – to subscribe to external stores (like Redux).
+            useInsertionEffect – for injecting styles before DOM mutations (mostly for libraries).
+
+            useState, useEffect, useContext, useRef, useMemo, useCallback, useRef are the imporant hooks to know
