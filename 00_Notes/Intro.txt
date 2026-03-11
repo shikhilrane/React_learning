@@ -182,8 +182,16 @@ React is a front end library use to design webpages created by Meta
         - Creating a production build with vite build or npm run build
 
 
-
-
+Terminologies :
+    | JavaScript         | React         |
+    | ------------------ | ------------- |
+    | Function           | Component     |
+    | Function parameter | Props         |
+    | Variable           | State         |
+    | Event              | Event handler |
+    | DOM manipulation   | State update  |
+    | Loop               | map()         |
+    | HTML               | JSX           |
 
 
 
